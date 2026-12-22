@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hibrit Technology | Katlanabilir Konsept Telefon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        slateDark: '#0f172a',
+                        cyanGlow: '#22d3ee',
+                        silverMist: '#cbd5e1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Kart Efekti */
+        .glass {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-hover:hover {
+            background: rgba(30, 41, 59, 0.65);
+            border-color: rgba(34, 211, 238, 0.35);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(34, 211, 238, 0.12);
+        }
+
+        .glass-active {
+            background: rgba(34, 211, 238, 0.12);
+            border-color: rgba(34, 211, 238, 0.6);
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.18);
+        }
+
+        /* Arka Plan Işık Huzmeleri */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Cihaz Önizleme Animasyonları */
+        .device-panel {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.6); opacity: 0.4; }
+        }
+        .hotspot-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1.5px solid #22d3ee;
+            animation: pulse-dot 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Arka Plan Glow Efektleri -->
+    <div class="glow-orb bg-cyan-600/30 w-[500px] h-[500px] top-[-100px] left-[-100px]"></div>
+    <div class="glow-orb bg-slate-500/20 w-[600px] h-[600px] bottom-[10%] right-[-150px]"></div>
+    <div class="glow-orb bg-blue-600/20 w-[400px] h-[400px] top-[45%] left-[30%]"></div>
+
+    <!-- Üst Navigasyon (Navbar) -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 py-3 md:py-4">
+        <nav class="max-w-7xl mx-auto glass rounded-2xl px-5 py-3 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-200 via-cyan-300 to-slate-500 p-[1.5px]">
+                    <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+                        <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v18m6-18v18M4 7a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-bold tracking-wider text-sm md:text-base text-white">HİBRİT <span class="text-cyan-400 font-light">TECHNOLOGY</span></span>
+                </div>
+            </a>
+
+            <!-- Masaüstü Menü -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#tasarim" class="hover:text-cyan-300 transition-colors">Tasarım Modları</a>
+                <a href="#mimari" class="hover:text-cyan-300 transition-colors">İç Mimari</a>
+                <a href="#ozellikler" class="hover:text-cyan-300 transition-colors">Teknik Özellikler</a>
+            </div>
+
+            <!-- Sağ Aksiyon Butonu -->
+            <button onclick="openModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs md:text-sm font-semibold shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:scale-105 transition-all">
+                Ön Talep Oluştur
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO BÖLÜMÜ -->
+    <section id="hero" class="min-h-screen flex items-center pt-28 pb-16 px-4 relative">
+        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Sol İçerik -->
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-cyan-300 border border-cyan-500/20">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    Konsept Mühendislik Harikası
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">
+                        Hibrit Katlanabilir
+                    </span>
+                    <br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-sky-200 to-slate-300">
+                        Konsept Telefon
+                    </span>
+                </h1>
+
+                <p class="text-slate-400 text-base md:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Logosuz minimalist mat cam arka yüzey, ultra ince titanyum alaşım zırh çerçeve, çift eksenli dişli menteşe ve entegre kalem (stylus) desteğiyle mühendisliğin zirvesi.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#mimari" class="px-6 py-3.5 rounded-2xl bg-white text-obsidian font-semibold text-sm hover:bg-cyan-200 transition-all shadow-lg shadow-white/10">
+                        İç Mimariyi İncele
+                    </a>
+                    <a href="#tasarim" class="px-6 py-3.5 rounded-2xl glass text-white font-medium text-sm hover:bg-white/10 transition-all flex items-center gap-2">
+                        <span>Tasarım Modları</span>
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Hızlı İstatistikler -->
+                <div class="grid grid-cols-3 gap-4 pt-6 max-w-md mx-auto lg:mx-0">
+                    <div class="glass rounded-2xl p-3.5 text-center">
+                        <div class="text-lg md:text-xl font-bold text-white">3nm</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Hibrit İşlemci</div>
+                    </div>
+                    <div class="glass rounded-2xl p-3.5 text-center">
+                        <div class="text-lg md:text-xl font-bold text-cyan-300">5400 mAh</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Çift Batarya</div>
+                    </div>
+                    <div class="glass rounded-2xl p-3.5 text-center">
+                        <div class="text-lg md:text-xl font-bold text-white">120 Hz</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">LTPO OLED</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Görsel: İnteraktif SVG Katlanabilir Telefon İllüstrasyonu -->
+            <div class="lg:col-span-6 flex justify-center items-center">
+                <div class="relative w-full max-w-lg animate-float">
+                    <!-- Arka Işık -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/20 to-slate-400/10 blur-3xl rounded-full"></div>
+                    
+                    <div class="relative glass rounded-[32px] p-6 md:p-8 border border-white/10">
+                        <svg viewBox="0 0 420 290" class="w-full h-auto drop-shadow-2xl">
+                            <defs>
+                                <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0f172a"/>
+                                    <stop offset="50%" stop-color="#1e293b"/>
+                                    <stop offset="100%" stop-color="#09090b"/>
+                                </linearGradient>
+                                <linearGradient id="titaniumFrame" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#64748b"/>
+                                    <stop offset="50%" stop-color="#e2e8f0"/>
+                                    <stop offset="100%" stop-color="#475569"/>
+                                </linearGradient>
+                                <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+                                    <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.1"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Katlanabilir Telefon Gövdesi (Açık Perspektif) -->
+                            <rect x="35" y="25" width="350" height="230" rx="26" fill="url(#titaniumFrame)" />
+                            <rect x="41" y="31" width="338" height="218" rx="21" fill="url(#screenGrad)" />
+
+                            <!-- Ekran İçi Duvar Kağıdı Efekti -->
+                            <path d="M41 180 Q 150 90, 210 150 T 379 120 L 379 228 Q 379 249, 358 249 L 62 249 Q 41 249, 41 228 Z" fill="url(#waveGrad)" />
+                            <path d="M41 205 Q 170 130, 240 190 T 379 175 L 379 228 Q 379 249, 358 249 L 62 249 Q 41 249, 41 228 Z" fill="rgba(255,255,255,0.06)" />
+
+                            <!-- Çift Eksenli Menteşe Çizgisi (Sıfıra Yakın İz) -->
+                            <line x1="210" y1="25" x2="210" y2="255" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+                            <line x1="210" y1="31" x2="210" y2="249" stroke="rgba(34,211,238,0.25)" stroke-width="1" stroke-dasharray="4 4" />
+
+                            <!-- Kamera Deliği -->
+                            <circle cx="310" cy="48" r="4" fill="#020617" stroke="#334155" stroke-width="1.5"/>
+
+                            <!-- Entegre Stylus Kalem -->
+                            <g transform="translate(12, 48)">
+                                <rect x="0" y="0" width="9" height="175" rx="4.5" fill="url(#titaniumFrame)" />
+                                <rect x="2" y="160" width="5" height="18" rx="2.5" fill="#94a3b8" />
+                                <circle cx="4.5" cy="180" r="1.5" fill="#22d3ee" />
+                            </g>
+
+                            <!-- Alt Bilgi Etiketi -->
+                            <text x="210" y="278" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter" letter-spacing="2">LOGOSUZ MİNİMALİST TİTANYUM TASARIM</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İNTERAKTİF TASARIM MODLARI -->
+    <section id="tasarim" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Tasarım Modlarını Keşfet</h2>
+                <p class="text-slate-400 text-sm md:text-base">
+                    Tek bir dokunuşla tablet genişliğine ulaşan açık mod, cepte taşınır kompakt kapalı mod ve mühendislik harikası iç mimari görünümü arasında geçiş yapın.
+                </p>
+            </div>
+
+            <!-- Mod Değiştirme Butonları -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="switchMode('open')" id="btn-open" class="mode-btn glass glass-active px-5 py-3 rounded-2xl text-sm font-medium text-white transition-all">
+                    Açık Mod (Tablet Görünümü)
+                </button>
+                <button onclick="switchMode('closed')" id="btn-closed" class="mode-btn glass px-5 py-3 rounded-2xl text-sm font-medium text-slate-300 hover:text-white transition-all">
+                    Kapalı Mod (Arka Yüzey)
+                </button>
+                <button onclick="switchMode('internal')" id="btn-internal" class="mode-btn glass px-5 py-3 rounded-2xl text-sm font-medium text-slate-300 hover:text-white transition-all">
+                    İç Mimari Görünümü
+                </button>
+            </div>
+
+            <!-- Mod Gösterim Alanı -->
+            <div class="glass rounded-3xl p-6 md:p-10 grid md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 flex justify-center items-center min-h-[300px]" id="mode-visual">
+                    <!-- Dinamik SVG içeriği JS ile güncellenir -->
+                </div>
+                <div class="md:col-span-5 space-y-4" id="mode-info">
+                    <!-- Dinamik açıklama JS ile güncellenir -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İÇ MİMARİ VE BİLEŞEN KEŞFİ -->
+    <section id="mimari" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-cyan-400 text-xs font-semibold tracking-widest uppercase">Patlatılmış Görünüm Mimarisi</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2 mb-4">İç Bileşenler ve Donanım</h2>
+                <p class="text-slate-400 text-sm md:text-base">
+                    Hibrit Katlanabilir Konsept Telefonun kalbini oluşturan 7 temel mühendislik katmanını aşağıdan inceleyebilirsiniz.
+                </p>
+            </div>
+
+            <!-- 7 Bileşen Kartı Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. Katlanabilir Esnek Ekran -->
+                <div class="glass glass-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full">01</span>
+                            <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Katlanabilir Esnek Ekran</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Ultra İnce LTPO OLED Katlanabilir Ekran Paneli. 120Hz adaptif yenileme hızı ve sıfıra yakın katlanma izi ile kesintisiz görsel deneyim.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Anakart ve İşlemci Birimi -->
+                <div class="glass glass-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full">02</span>
+                            <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Anakart ve İşlemci Birimi</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            3nm Hibrit İşlemci, RAM/Depolama ve 5G Anten Modülü. Yapay zeka destekli NPU birimi ile yüksek performans ve enerji verimliliği.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. Kamera Sistemi -->
+                <div class="glass glass-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full">03</span>
+                            <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Kamera Sistemi</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Gelişmiş Çoklu Lens Kamera Modülü ve Periskop Sensör. Üçlü optik sensör, periskop telefoto lens, gelişmiş flaş ve derinlik sensörü.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4. Gövde ve Menteşe Sistemi -->
+                <div class="glass glass-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full">04</span>
+                            <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Gövde ve Menteşe Sistemi</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Titanyum Alaşım Çerçeve ve Çift Eksenli Dişli Menteşe. Maksimum yapısal dayanıklılık ve pürüzsüz, boşluksuz katlanma mekanizması.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 5. Çift Batarya Sistemi -->
+                <div class="glass glass-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full">05</span>
+                            <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Çift Batarya Sistemi</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Dengeli Güç Dağıtımlı İki Parçalı 5400 mAh Batarya. Sağ ve sol kanatta dengeli ağırlık dağılımı ve yüksek hızlı şarj mimarisi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 6. Soğutma ve Titreşim Motoru -->
+                <div class="glass glass-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full">06</span>
+                            <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Soğutma ve Titreşim Motoru</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Sıvı Soğutma Buhar Odası (Dual Vapor Chamber) ve Doğrusal Titreşim Motoru ile yoğun yük altında serin çalışma ve hassas dokunsal geri bildirim.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 7. Arka Cam ve Kablosuz Şarj (Geniş Kart) -->
+                <div class="glass glass-hover rounded-3xl p-6 sm:col-span-2 lg:col-span-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full">07</span>
+                            <h3 class="text-lg font-bold text-white">Arka Cam ve Kablosuz Şarj</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Mat Cam Arka Panel ve Manyetik Kablosuz Şarj Bobini. Parmak izi tutmayan ipeksi dokuya sahip, tamamen logosuz sade tasarım ve güçlü manyetik hizalama.
+                        </p>
+                    </div>
+                    <div class="shrink-0 glass rounded-2xl px-5 py-3 text-center border border-cyan-500/20">
+                        <div class="text-xs text-slate-400">Yüzey Felsefesi</div>
+                        <div class="text-sm font-semibold text-cyan-300 mt-0.5">Logosuz Minimalizm</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TEKNİK ÖZELLİKLER TABLOSU -->
+    <section id="ozellikler" class="py-20 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Teknik Özellikler</h2>
+                <p class="text-slate-400 text-sm md:text-base">Hibrit Katlanabilir Konsept Telefonun tüm donanım detayları.</p>
+            </div>
+
+            <div class="glass rounded-3xl overflow-hidden divide-y divide-white/10">
+                <div class="grid grid-cols-1 md:grid-cols-3 p-5 md:p-6 gap-2 hover:bg-white/[0.02] transition-colors">
+                    <div class="text-slate-400 font-medium text-sm">Ekran</div>
+                    <div class="md:col-span-2 text-white text-sm md:text-base font-medium">Ultra İnce LTPO OLED Katlanabilir Panel, 120Hz Adaptif Yenileme, Sıfıra Yakın Katlanma İzi</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 p-5 md:p-6 gap-2 hover:bg-white/[0.02] transition-colors">
+                    <div class="text-slate-400 font-medium text-sm">İşlemci & Mimari</div>
+                    <div class="md:col-span-2 text-white text-sm md:text-base font-medium">3nm Hibrit İşlemci, Yapay Zeka Destekli NPU, Yüksek Hızlı RAM / Depolama</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 p-5 md:p-6 gap-2 hover:bg-white/[0.02] transition-colors">
+                    <div class="text-slate-400 font-medium text-sm">Kamera Sistemi</div>
+                    <div class="md:col-span-2 text-white text-sm md:text-base font-medium">Üçlü Optik Sensör, Periskop Telefoto Lens, Gelişmiş Flaş ve Derinlik Sensörü</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 p-5 md:p-6 gap-2 hover:bg-white/[0.02] transition-colors">
+                    <div class="text-slate-400 font-medium text-sm">Batarya & Şarj</div>
+                    <div class="md:col-span-2 text-white text-sm md:text-base font-medium">Çift Parçalı 5400 mAh Dengeli Batarya, Hızlı Şarj, Manyetik Kablosuz Şarj Bobini</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 p-5 md:p-6 gap-2 hover:bg-white/[0.02] transition-colors">
+                    <div class="text-slate-400 font-medium text-sm">Gövde & Menteşe</div>
+                    <div class="md:col-span-2 text-white text-sm md:text-base font-medium">Titanyum Alaşım Zırh Çerçeve, Çift Eksenli Dişli Menteşe, Logosuz Mat Cam Arka Panel</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 p-5 md:p-6 gap-2 hover:bg-white/[0.02] transition-colors">
+                    <div class="text-slate-400 font-medium text-sm">Soğutma & Haptik</div>
+                    <div class="md:col-span-2 text-white text-sm md:text-base font-medium">Sıvı Soğutma Buhar Odası (Dual Vapor Chamber) ve Doğrusal Titreşim Motoru</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 p-5 md:p-6 gap-2 hover:bg-white/[0.02] transition-colors">
+                    <div class="text-slate-400 font-medium text-sm">Kalem & Bağlantı</div>
+                    <div class="md:col-span-2 text-white text-sm md:text-base font-medium">Entegre Stylus Kalem Desteği, Gelişmiş 5G Anten Modülü, Wi-Fi & Bluetooth</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 py-10 px-4 mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="font-semibold text-white tracking-wide">HİBRİT <span class="text-cyan-400 font-light">TECHNOLOGY</span></div>
+            <div>© 2026 Hibrit Technology. Tüm hakları saklıdır. Konsept ürün vitrinidir.</div>
+        </div>
+    </footer>
+
+    <!-- Ön Talep Modal Penceresi -->
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="glass rounded-3xl p-6 md:p-8 max-w-md w-full border border-white/15 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <h3 class="text-xl font-bold text-white mb-2">Ön Talep Listesine Katıl</h3>
+            <p class="text-slate-400 text-sm mb-6">Hibrit Katlanabilir Konsept Telefon geliştirme sürecinden ilk siz haberdar olun.</p>
+            <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5">Ad Soyad</label>
+                    <input type="text" required placeholder="Örn: Ahmet Yılmaz" class="w-full rounded-xl bg-slate-900/70 border border-white/10 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5">E-posta Adresi</label>
+                    <input type="email" required placeholder="ornek@eposta.com" class="w-full rounded-xl bg-slate-900/70 border border-white/10 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm hover:opacity-95 transition-opacity">
+                    Kaydı Tamamla
+                </button>
+            </form>
+            <div id="form-success" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm text-center">
+                Kaydınız başarıyla alındı! Teşekkür ederiz.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modes = {
+            open: {
+                title: 'Açık Mod (Tablet Görünümü)',
+                desc: 'Çift eksenli dişli menteşe tam açıldığında, Ultra İnce LTPO OLED panel tek parça bir tablet deneyimi sunar. Sıfıra yakın katlanma izi ve 120Hz adaptif yenileme hızı ile hem üretkenlik hem de sinematik medya tüketimi için idealdir.',
+                badges: ['Ultra İnce LTPO OLED', '120Hz Adaptif', 'Stylus Desteği'],
+                svg: `
+                <svg viewBox="0 0 380 240" class="w-full max-w-md h-auto">
+                    <rect x="20" y="20" width="340" height="200" rx="22" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+                    <rect x="28" y="28" width="324" height="184" rx="16" fill="#0f172a"/>
+                    <path d="M28 150 Q 120 70, 190 130 T 352 100 L 352 196 Q 352 212, 336 212 L 44 212 Q 28 212, 28 196 Z" fill="rgba(34,211,238,0.18)"/>
+                    <line x1="190" y1="20" x2="190" y2="220" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <circle cx="300" cy="44" r="3.5" fill="#020617" stroke="#64748b" stroke-width="1"/>
+                    <text x="190" y="125" text-anchor="middle" fill="#e2e8f0" font-size="13" font-family="Inter" font-weight="600">GENİŞ TABLET EKRANI</text>
+                </svg>`
+            },
+            closed: {
+                title: 'Kapalı Mod (Arka Yüzey)',
+                desc: 'Katlandığında kompakt ve dengeli bir akıllı telefona dönüşür. Mat cam arka panelde hiçbir logo yer almaz; yalnızca üçlü optik sensör, periskop telefoto lens ve gelişmiş flaş modülü estetik bir sadelikle konumlandırılmıştır.',
+                badges: ['Logosuz Mat Cam', 'Üçlü + Periskop Kamera', 'Manyetik Bobin'],
+                svg: `
+                <svg viewBox="0 0 260 280" class="w-full max-w-[260px] h-auto">
+                    <rect x="55" y="15" width="150" height="250" rx="28" fill="#cbd5e1" opacity="0.2" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="61" y="21" width="138" height="238" rx="24" fill="#1e293b"/>
+                    <!-- Kamera Adası -->
+                    <rect x="74" y="34" width="112" height="58" rx="16" fill="#0f172a" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+                    <circle cx="96" cy="52" r="11" fill="#020617" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="96" cy="76" r="11" fill="#020617" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="126" cy="64" r="11" fill="#020617" stroke="#22d3ee" stroke-width="2"/>
+                    <circle cx="166" cy="50" r="4" fill="#e2e8f0"/>
+                    <circle cx="166" cy="76" r="6" fill="#020617"/>
+                    <!-- Manyetik Şarj Bobini (Hafif Gösterim) -->
+                    <circle cx="130" cy="165" r="38" fill="none" stroke="rgba(34,211,238,0.22)" stroke-width="2" stroke-dasharray="6 4"/>
+                    <line x1="130" y1="210" x2="130" y2="228" stroke="rgba(34,211,238,0.25)" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+            },
+            internal: {
+                title: 'İç Mimari Görünümü',
+                desc: 'Her milimetre maksimum verimlilik için tasarlandı. Çift parçalı 5400 mAh batarya sağ ve sol kanada dengeli şekilde yerleştirilirken, 3nm hibrit işlemci ve sıvı soğutma buhar odası üst bölümde termal dengeyi sağlar.',
+                badges: ['5400 mAh Çift Batarya', '3nm Anakart', 'Buhar Odası'],
+                svg: `
+                <svg viewBox="0 0 380 240" class="w-full max-w-md h-auto">
+                    <rect x="20" y="20" width="340" height="200" rx="22" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                    <!-- Sol Batarya -->
+                    <rect x="38" y="88" width="128" height="114" rx="10" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+                    <text x="102" y="148" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Inter">2700 mAh</text>
+                    <!-- Sağ Batarya -->
+                    <rect x="214" y="88" width="128" height="114" rx="10" fill="#1e293b" stroke="#22d3ee" stroke-width="1.5"/>
+                    <text x="278" y="148" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Inter">2700 mAh</text>
+                    <!-- Orta Menteşe -->
+                    <rect x="180" y="24" width="20" height="192" fill="#334155"/>
+                    <!-- Anakart ve Buhar Odası -->
+                    <rect x="38" y="36" width="128" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+                    <text x="102" y="60" text-anchor="middle" fill="#a7f3d0" font-size="10" font-family="Inter">3nm Anakart</text>
+                    <rect x="214" y="36" width="128" height="40" rx="8" fill="#7c2d12" stroke="#f97316" stroke-width="1"/>
+                    <text x="278" y="60" text-anchor="middle" fill="#fed7aa" font-size="10" font-family="Inter">Buhar Odası</text>
+                </svg>`
+            }
+        };
+
+        function switchMode(modeKey) {
+            const data = modes[modeKey];
+            document.getElementById('mode-visual').innerHTML = data.svg;
+            document.getElementById('mode-info').innerHTML = `
+                <h3 class="text-2xl font-bold text-white">${data.title}</h3>
+                <p class="text-slate-400 text-sm md:text-base leading-relaxed">${data.desc}</p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    ${data.badges.map(b => `<span class="px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">${b}</span>`).join('')}
+                </div>
+            `;
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('glass-active', 'text-white');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById('btn-' + modeKey);
+            activeBtn.classList.add('glass-active', 'text-white');
+            activeBtn.classList.remove('text-slate-300');
+        }
+
+        function openModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('form-success').classList.add('hidden');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            document.getElementById('form-success').classList.remove('hidden');
+            setTimeout(closeModal, 2000);
+        }
+
+        // İlk yüklemede açık modu göster
+        window.onload = function() {
+            switchMode('open');
+        };
+    </script>
+</body>
+</html>
